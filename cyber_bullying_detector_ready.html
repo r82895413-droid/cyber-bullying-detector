@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber Bullying Detector</title>
+<style>
+:root{--bg:#07152f;--panel:#10264a;--line:#315b91;--cyan:#20d9f5;--blue:#1677ed;--text:#f4f8ff;--muted:#a9bdd8}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at 15% 10%,#123e75 0,#07152f 45%,#040b1b 100%);color:var(--text);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:17px 5%;border-bottom:1px solid #244d7d;background:#081a35dd;position:sticky;top:0}
+.brand{font-size:20px;font-weight:bold;color:#8cecff}.brand small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+nav{display:flex;gap:9px;flex-wrap:wrap}button,.btn{border:1px solid #3974b5;border-radius:12px;padding:11px 16px;background:#12345f;color:white;font-size:15px;cursor:pointer}
+button.primary{background:linear-gradient(100deg,#06c8df,#1268ed);border:0;font-weight:bold}button:hover{filter:brightness(1.13)}
+main{max-width:1120px;margin:28px auto;padding:0 16px}.hero{text-align:center;margin:32px 0}.hero h1{font-size:clamp(27px,5vw,44px);margin:0 0 10px}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);line-height:1.8}
+.card{background:linear-gradient(145deg,#142f57ee,#0c1d39ee);border:1px solid #315b91;border-radius:20px;padding:22px;box-shadow:0 12px 35px #0005;margin-bottom:18px}
+h2{font-size:21px;margin:0 0 17px}label{display:block;margin:12px 0 7px;color:#cfe3ff}input,select,textarea{width:100%;padding:13px;border-radius:11px;border:1px solid #426a9b;background:#081a34;color:white;font:inherit}textarea{min-height:115px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{text-align:center;padding:17px 8px;border-radius:15px;background:#0b2141;border:1px solid #315b91}.stat b{display:block;font-size:25px;color:var(--cyan);margin-top:8px}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:13px;line-height:1.7}.result{border-radius:15px;padding:18px;margin-top:14px;border:1px solid}.safe{background:#063c36;border-color:#16a879}.review{background:#49380a;border-color:#e5b52e}.bad{background:#4a1727;border-color:#ed5270}
+.signal{display:flex;align-items:center;gap:17px}.light{width:52px;height:145px;border-radius:28px;background:#050a13;border:3px solid #54708f;padding:7px;display:flex;flex-direction:column;justify-content:space-around}.bulb{width:31px;height:31px;border-radius:50%;background:#293344;box-shadow:inset 0 0 7px #000}.bulb.on.red{background:#ff405c;box-shadow:0 0 18px #ff405c}.bulb.on.yellow{background:#ffc83d;box-shadow:0 0 18px #ffc83d}.bulb.on.green{background:#20db8a;box-shadow:0 0 18px #20db8a}
+.item{padding:12px;border-bottom:1px solid #29476c}.item:last-child{border:0}.pill{display:inline-block;border-radius:30px;padding:4px 10px;font-size:12px;margin-left:7px;background:#233f66}
+footer{text-align:center;color:#8098b8;padding:24px;font-size:12px}
+@media(max-width:700px){header{align-items:flex-start;gap:12px;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}.signal{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="brand">◈ Cyber Bullying Detector<small>كاشف التنمر الإلكتروني · معًا نحو بيئة رقمية آمنة</small></div><nav><button onclick="show('home')">الرئيسية</button><button onclick="show('about')">عن التطبيق</button><button id="navLogin" onclick="show('auth')">تسجيل الدخول</button><button id="navOut" class="hidden" onclick="logout()">تسجيل الخروج</button></nav></header>
+<main>
+<section id="home">
+<div class="hero"><h1>معًا نحو بيئة رقمية <span>آمنة</span></h1><p>نموذج أولي لمساعدة الطلاب وأولياء الأمور على فهم مؤشرات التنمر الإلكتروني والتعامل معها.</p></div>
+<div class="card"><h2>ابدأ باستخدام التطبيق</h2><p class="muted">سجّل الدخول أو أنشئ حسابًا تجريبيًا للوصول إلى لوحة الطالب أو ولي الأمر.</p><button class="primary" onclick="show('auth')">تسجيل الدخول / إنشاء حساب</button></div>
+<div class="row"><div class="card"><h2>تحليل النصوص</h2><p class="muted">تصنيف مبدئي للنص إلى آمن أو يحتاج مراجعة أو مسيء.</p></div><div class="card"><h2>إشارة تنبيه مرئية</h2><p class="muted">تتغير الإشارة حسب نتيجة التصنيف: أخضر أو أصفر أو أحمر.</p></div></div>
+</section>
+<section id="about" class="hidden card"><h2>عن التطبيق</h2><p>هذا نموذج تجريبي تعليمي لواجهة كاشف التنمر الإلكتروني. التحليل الحالي يعتمد على كلمات مفتاحية بسيطة ولا يمثل تشخيصًا مؤكدًا أو ذكاءً اصطناعيًا متصلًا. لا تُدخل معلومات شخصية أو رسائل خاصة.</p><button onclick="show('home')">رجوع</button></section>
+<section id="auth" class="hidden card"><h2 id="authTitle">تسجيل الدخول</h2>
+<div class="row"><div><label>نوع الحساب</label><select id="role"><option value="student">طالب / طالبة</option><option value="parent">ولي أمر</option><option value="admin">مشرف</option></select></div><div><label>الاسم</label><input id="name" placeholder="اكتب الاسم"></div></div>
+<label>البريد الإلكتروني</label><input id="email" type="email" placeholder="name@example.com">
+<label>كلمة المرور</label><input id="password" type="password" placeholder="أدخل كلمة مرور تجريبية">
+<p class="muted">تنبيه: الحسابات تحفظ محليًا على هذا الجهاز فقط، وليست تسجيل دخول حقيقيًا أو آمنًا على الإنترنت.</p>
+<button class="primary" onclick="login()">دخول / إنشاء حساب تجريبي</button><p id="authMsg" class="muted"></p></section>
+<section id="dashboard" class="hidden">
+<div class="hero"><h1>مرحبًا <span id="welcome"></span></h1><p id="roleText">لوحة التحكم</p></div>
+<div class="stats"><div class="stat">إجمالي التحليلات<b id="total">0</b></div><div class="stat">آمن<b id="safeCount">0</b></div><div class="stat">مراجعة<b id="reviewCount">0</b></div><div class="stat">مسيء<b id="badCount">0</b></div></div>
+<div class="row" style="margin-top:18px"><div class="card"><h2>تحليل النص</h2><label>أدخل النص المراد تحليله</label><textarea id="message" maxlength="1000" placeholder="اكتب النص هنا..."></textarea><p class="muted">لا تدخل أسماء أو أرقام أو معلومات خاصة.</p><button class="primary" onclick="analyze()">تحليل النص</button><div id="result"></div></div>
+<div class="card"><h2>إشارة الحالة</h2><div class="signal"><div class="light"><i id="red" class="bulb"></i><i id="yellow" class="bulb"></i><i id="green" class="bulb"></i></div><div><h3 id="signalTitle">بانتظار التحليل</h3><p id="signalDesc" class="muted">ستظهر الإشارة هنا بعد تحليل النص.</p></div></div></div></div>
+<div class="card"><h2>سجل التنبيهات على هذا الجهاز</h2><div id="history" class="muted">لا توجد تحليلات بعد.</div></div>
+</section>
+</main><footer>نسخة تجريبية تعليمية · لا تُرسل بيانات إلى ولي الأمر أو أجهزة أخرى</footer>
+<script>
+let current=null, records=[];
+function show(id){['home','about','auth','dashboard'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
+function login(){let name=document.getElementById('name').value.trim(),email=document.getElementById('email').value.trim(),pass=document.getElementById('password').value,role=document.getElementById('role').value; if(!name||!email||!pass){document.getElementById('authMsg').textContent='أكمل الاسم والبريد وكلمة المرور.';return;} current={name,role};document.getElementById('welcome').textContent=name;document.getElementById('roleText').textContent=role==='parent'?'لوحة ولي الأمر (عرض تجريبي)':role==='admin'?'لوحة المشرف (عرض تجريبي)':'لوحة الطالب';document.getElementById('navLogin').classList.add('hidden');document.getElementById('navOut').classList.remove('hidden');show('dashboard');}
+function logout(){current=null;document.getElementById('navLogin').classList.remove('hidden');document.getElementById('navOut').classList.add('hidden');show('home');}
+function analyze(){let t=document.getElementById('message').value.trim();if(!t){alert('اكتب نصًا أولًا');return;}let bad=['غبي','فاشل','أكرهك','حقير','سخيف','انتحر','بكرهك','يا حمار','متخلف'];let review=['تهديد','سأؤذي','انشر صورتك','ابتزاز','عنوانك','رقمك'];let level=bad.some(w=>t.includes(w))?'bad':review.some(w=>t.includes(w))?'review':'safe';let data={bad:{title:'محتوى مسيء محتمل',desc:'ظهرت كلمات قد تشير إلى إساءة. راجع النص واطلب المساعدة عند الحاجة.',cls:'bad',label:'مسيء',bulb:'red'},review:{title:'يحتاج إلى مراجعة',desc:'قد يتطلب النص مراجعة بشرية قبل اتخاذ أي إجراء.',cls:'review',label:'مراجعة',bulb:'yellow'},safe:{title:'نص آمن مبدئيًا',desc:'لم تظهر الكلمات المحددة في هذا النموذج. هذا لا يضمن خلو النص من الإساءة.',cls:'safe',label:'آمن',bulb:'green'}}[level];document.getElementById('result').innerHTML='<div class="result '+data.cls+'"><b>'+data.title+'</b><p>'+data.desc+'</p></div>';['red','yellow','green'].forEach(x=>document.getElementById(x).classList.toggle('on',x===data.bulb));document.getElementById('signalTitle').textContent=data.label;document.getElementById('signalDesc').textContent=data.desc;records.unshift({label:data.label,text:t,time:new Date().toLocaleTimeString('ar-SA')});renderHistory();}
+function renderHistory(){let counts={آمن:0,مراجعة:0,مسيء:0};records.forEach(r=>counts[r.label]++);document.getElementById('total').textContent=records.length;document.getElementById('safeCount').textContent=counts['آمن'];document.getElementById('reviewCount').textContent=counts['مراجعة'];document.getElementById('badCount').textContent=counts['مسيء'];document.getElementById('history').innerHTML=records.map(r=>'<div class="item"><span class="pill">'+r.label+'</span>'+r.time+'<p>'+escapeHtml(r.text)+'</p></div>').join('');}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script></body></html>
