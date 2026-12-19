@@ -1,232 +1,274 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cyber Bullying Detector</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#07152f;color:#f4f8ff;font-family:Tahoma,Arial}
-header,main{max-width:1050px;margin:auto;padding:18px}
+header,main{max-width:1000px;margin:auto;padding:18px}
 header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #315b91}
-.brand{color:#8cecff;font-weight:bold}
-button{background:#1677ed;color:white;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;margin:4px}
-input,select,textarea{display:block;width:100%;padding:12px;margin:8px 0 14px;background:#081a34;color:white;border:1px solid #426a9b;border-radius:10px}
-textarea{min-height:110px}
-.card{background:#10264a;border:1px solid #315b91;border-radius:17px;padding:20px;margin:16px 0}
+.brand{color:#8cecff;font-size:21px;font-weight:bold}
+.card{background:#10264a;border:1px solid #315b91;border-radius:20px;padding:22px;margin:18px 0}
+button{background:linear-gradient(100deg,#08b9d1,#1677ed);color:white;border:0;border-radius:12px;padding:13px 20px;font-size:16px;cursor:pointer;margin:5px}
+input,textarea,select{display:block;width:100%;padding:14px;margin:10px 0 16px;background:#081a34;color:white;border:1px solid #426a9b;border-radius:12px;font-size:16px}
+textarea{min-height:120px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.hidden{display:none}
-.muted{color:#a9bdd8;font-size:13px;line-height:1.7}
-.light{display:inline-block;border-radius:50%;width:23px;height:23px;background:#28364a;margin:6px}
-.green{background:#20db8a}
-.yellow{background:#ffc83d}
-.red{background:#ff405c}
-.notice{padding:10px;border-bottom:1px solid #315b91}
+.hidden{display:none!important}
+.muted{color:#a9bdd8;line-height:1.9;font-size:14px}
+.code{font-size:25px;letter-spacing:3px;color:#8cecff;background:#07152f;padding:15px;border-radius:12px;display:inline-block;direction:ltr;margin:10px 0}
+.notice{padding:12px;border-bottom:1px solid #315b91;line-height:1.8}
+.light{display:inline-block;width:25px;height:25px;border-radius:50%;background:#28364a;margin:8px}
+.green{background:#20db8a}.yellow{background:#ffc83d}.red{background:#ff405c}
+h2,h3{color:#8cecff}
 @media(max-width:650px){.grid{grid-template-columns:1fr}header{display:block}}
 </style>
 </head>
 <body>
+
 <header>
-<div>
-<div class="brand">◈ Cyber Bullying Detector</div>
-<small>كاشف التنمر الإلكتروني</small>
-</div>
-<button id="logout" class="hidden" onclick="logout()">تسجيل الخروج</button>
+  <div>
+    <div class="brand">◈ Cyber Bullying Detector</div>
+    <small>كاشف التنمر الإلكتروني</small>
+  </div>
+  <button id="logout" class="hidden" onclick="logout()">تسجيل الخروج</button>
 </header>
+
 <main>
 <section id="auth">
-<div class="grid">
-<div class="card">
-<h2>إنشاء حساب</h2>
-<input id="rname" placeholder="الاسم المعروض">
-<input id="remail" type="email" placeholder="البريد الإلكتروني">
-<input id="rpass" type="password" placeholder="كلمة مرور (10 أحرف فأكثر)">
-<select id="rrole">
-<option value="student">طالب / طالبة</option>
-<option value="parent">ولي أمر</option>
-</select>
-<button onclick="register()">إنشاء الحساب</button>
-</div>
-<div class="card">
-<h2>تسجيل الدخول</h2>
-<input id="lemail" type="email" placeholder="البريد الإلكتروني">
-<input id="lpass" type="password" placeholder="كلمة المرور">
-<button onclick="login()">دخول</button>
-<p class="muted">استخدمي كلمة مرور فريدة لا تستخدمينها في مواقع أخرى. لا تدخلي معلومات شخصية أو نصوصًا خاصة.</p>
-</div>
-</div>
-<p id="authmsg" class="muted"></p>
+  <div class="grid">
+    <div class="card">
+      <h2>إنشاء حساب</h2>
+      <input id="rname" placeholder="الاسم المعروض">
+      <input id="remail" type="email" placeholder="البريد الإلكتروني">
+      <input id="rpass" type="password" placeholder="كلمة المرور - 10 أحرف فأكثر">
+      <select id="rrole">
+        <option value="student">طالب / طالبة</option>
+        <option value="parent">ولي أمر</option>
+      </select>
+      <button onclick="register()">إنشاء الحساب</button>
+    </div>
+
+    <div class="card">
+      <h2>تسجيل الدخول</h2>
+      <input id="lemail" type="email" placeholder="البريد الإلكتروني">
+      <input id="lpass" type="password" placeholder="كلمة المرور">
+      <button onclick="login()">دخول</button>
+    </div>
+  </div>
+  <p id="authmsg" class="muted"></p>
 </section>
 
 <section id="app" class="hidden">
-<div class="card">
-<h2>مرحبًا <span id="who"></span></h2>
-<p id="role" class="muted"></p>
-<div id="linkbox" class="hidden">
-<h3>ربط حساب الطالب</h3>
-<p class="muted">أدخلي رمز الربط الذي يظهر للطالب بعد إنشاء حسابه.</p>
-<input id="linkcode" placeholder="رمز الربط">
-<button onclick="linkStudent()">ربط الحساب</button>
-</div>
-<div id="studentcode" class="hidden">
-<p>رمز ربط ولي الأمر: <b id="code"></b></p>
-<p class="muted">شاركي الرمز مع ولي أمرك فقط.</p>
-</div>
-</div>
+  <div class="card">
+    <h2>مرحبًا <span id="who"></span></h2>
+    <p id="role" class="muted"></p>
 
-<div id="student" class="hidden grid">
-<div class="card">
-<h2>تحليل النص</h2>
-<textarea id="txt" maxlength="2000" placeholder="اكتبي النص هنا. لا تضيفي بيانات شخصية."></textarea>
-<button onclick="analyze()">تحليل</button>
-<p id="result"></p>
-<p class="muted">التصنيف أولي بقواعد كلمات، وليس نموذج ذكاء اصطناعي مدرّبًا. لا يعتمد عليه وحده.</p>
-</div>
-<div class="card">
-<h2>إشارة الحالة</h2>
-<span id="lightR" class="light"></span>
-<span id="lightY" class="light"></span>
-<span id="lightG" class="light"></span>
-<h3 id="signal">بانتظار التحليل</h3>
-</div>
-</div>
+    <div id="studentbox" class="hidden">
+      <h3>ربط حساب ولي الأمر</h3>
+      <p>هذا رمز الربط الخاص بحسابك. أعطيه لولي أمرك فقط ليتمكن من ربط حسابه بحسابك.</p>
+      <div id="code" class="code"></div>
+      <br>
+      <button onclick="copyCode()">نسخ رمز الربط</button>
+      <p id="copymessage" class="muted"></p>
+      <p class="muted">بعد إدخال الرمز في حساب ولي الأمر ستظهر له التنبيهات المرتبطة بحسابك.</p>
+    </div>
 
-<div class="card">
-<h2 id="historytitle">السجل والتنبيهات</h2>
-<div id="history"></div>
-</div>
-<p id="msg" class="muted"></p>
+    <div id="parentbox" class="hidden">
+      <h3>ربط حساب الطالب</h3>
+      <p class="muted">اطلبي رمز الربط من الطالب، ثم أدخليه هنا.</p>
+      <input id="linkcode" maxlength="12" placeholder="أدخلي رمز الطالب">
+      <button onclick="linkStudent()">ربط حساب الطالب</button>
+      <p id="linkmessage" class="muted"></p>
+    </div>
+  </div>
+
+  <div id="student" class="hidden grid">
+    <div class="card">
+      <h2>تحليل النصوص</h2>
+      <textarea id="txt" maxlength="2000" placeholder="أدخلي النص المراد تحليله"></textarea>
+      <button onclick="analyze()">تحليل النص</button>
+      <p id="result"></p>
+      <p class="muted">التصنيف أولي وقد يخطئ، ويجب مراجعة السياق بشريًا.</p>
+    </div>
+
+    <div class="card">
+      <h2>الإشارة المرورية</h2>
+      <span id="lightR" class="light"></span>
+      <span id="lightY" class="light"></span>
+      <span id="lightG" class="light"></span>
+      <h3 id="signal">بانتظار التحليل</h3>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 id="historytitle">السجل والتنبيهات</h2>
+    <div id="history"></div>
+  </div>
+  <p id="msg" class="muted"></p>
 </section>
 </main>
 
 <script>
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
 async function api(url,method='GET',body){
-let r=await fetch(url,{
-method,
-headers:{'Content-Type':'application/json'},
-credentials:'same-origin',
-body:body?JSON.stringify(body):undefined
-});
-let d=await r.json();
-if(!r.ok)throw Error(d.error||'حدث خطأ');
-return d;
+  const response=await fetch(url,{
+    method,
+    headers:{'Content-Type':'application/json'},
+    credentials:'same-origin',
+    body:body?JSON.stringify(body):undefined
+  });
+  const data=await response.json();
+  if(!response.ok) throw Error(data.error||'حدث خطأ');
+  return data;
 }
 
-function err(e){
-$('authmsg').textContent=e.message;
+function showError(error){
+  $('authmsg').textContent=error.message;
 }
 
 async function register(){
-try{
-let d=await api('/api/register','POST',{
-name:$('rname').value,
-email:$('remail').value,
-password:$('rpass').value,
-role:$('rrole').value
-});
-await load();
-if(d.user.link_code)alert('رمز ربط ولي الأمر: '+d.user.link_code);
-}catch(e){err(e)}
+  try{
+    const data=await api('/api/register','POST',{
+      name:$('rname').value,
+      email:$('remail').value,
+      password:$('rpass').value,
+      role:$('rrole').value
+    });
+    await load();
+    if(data.user && data.user.link_code){
+      alert('رمز ربط ولي الأمر الخاص بك هو: '+data.user.link_code);
+    }
+  }catch(error){showError(error);}
 }
 
 async function login(){
-try{
-await api('/api/login','POST',{
-email:$('lemail').value,
-password:$('lpass').value
-});
-await load();
-}catch(e){err(e)}
+  try{
+    await api('/api/login','POST',{
+      email:$('lemail').value,
+      password:$('lpass').value
+    });
+    await load();
+  }catch(error){showError(error);}
 }
 
 async function logout(){
-await api('/api/logout','POST',{});
-$('app').classList.add('hidden');
-$('auth').classList.remove('hidden');
-$('logout').classList.add('hidden');
+  try{await api('/api/logout','POST',{});}catch(error){}
+  $('app').classList.add('hidden');
+  $('auth').classList.remove('hidden');
+  $('logout').classList.add('hidden');
 }
 
 async function load(){
-try{
-let d=await api('/api/me');
-if(!d.user)return;
+  try{
+    const data=await api('/api/me');
+    if(!data.user)return;
 
-$('auth').classList.add('hidden');
-$('app').classList.remove('hidden');
-$('logout').classList.remove('hidden');
-$('who').textContent=d.user.name;
-$('role').textContent=d.user.role==='student'?'لوحة الطالب':'لوحة ولي الأمر';
+    const user=data.user;
+    const isStudent=user.role==='student';
 
-let isStudent=d.user.role==='student';
-$('student').classList.toggle('hidden',!isStudent);
-$('linkbox').classList.toggle('hidden',isStudent);
-$('studentcode').classList.toggle('hidden',!isStudent);
+    $('auth').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    $('logout').classList.remove('hidden');
+    $('who').textContent=user.name;
+    $('role').textContent=isStudent?'لوحة الطالب':'لوحة ولي الأمر';
 
-if(isStudent)$('code').textContent=d.user.link_code;
-await refresh();
-}catch(e){err(e)}
+    $('student').classList.toggle('hidden',!isStudent);
+    $('studentbox').classList.toggle('hidden',!isStudent);
+    $('parentbox').classList.toggle('hidden',isStudent);
+
+    if(isStudent){
+      $('code').textContent=user.link_code||'غير متاح';
+    }
+
+    await refresh();
+  }catch(error){showError(error);}
+}
+
+async function copyCode(){
+  const code=$('code').textContent;
+  if(!code||code==='غير متاح')return;
+  try{
+    await navigator.clipboard.writeText(code);
+    $('copymessage').textContent='تم نسخ رمز الربط.';
+  }catch(error){
+    $('copymessage').textContent='انسخي الرمز يدويًا.';
+  }
 }
 
 async function linkStudent(){
-try{
-await api('/api/link','POST',{code:$('linkcode').value});
-$('msg').textContent='تم ربط الحساب.';
-await refresh();
-}catch(e){$('msg').textContent=e.message}
+  try{
+    const code=$('linkcode').value.trim();
+    if(!code){
+      $('linkmessage').textContent='أدخلي رمز الطالب أولًا.';
+      return;
+    }
+    const data=await api('/api/link','POST',{code});
+    $('linkmessage').textContent=data.message||'تم ربط الحساب بنجاح.';
+    $('linkcode').value='';
+    await refresh();
+  }catch(error){
+    $('linkmessage').textContent=error.message;
+  }
 }
 
 async function analyze(){
-try{
-let d=await api('/api/analyze','POST',{text:$('txt').value});
-$('result').textContent=d.label+' — '+d.message;
+  try{
+    const data=await api('/api/analyze','POST',{text:$('txt').value});
+    $('result').textContent=data.label+' — '+data.message;
 
-['lightR','lightY','lightG'].forEach(x=>$(x).className='light');
+    ['lightR','lightY','lightG'].forEach(id=>{
+      $(id).className='light';
+    });
 
-let target=d.category==='high'?'lightR':
-d.category==='review'?'lightY':'lightG';
+    const target=data.category==='high'?'lightR':
+      data.category==='review'?'lightY':'lightG';
 
-$(target).classList.add(
-d.category==='high'?'red':
-d.category==='review'?'yellow':'green'
-);
+    $(target).classList.add(
+      data.category==='high'?'red':
+      data.category==='review'?'yellow':'green'
+    );
 
-$('signal').textContent=d.label;
-await refresh();
-}catch(e){$('result').textContent=e.message}
+    $('signal').textContent=data.label;
+    await refresh();
+  }catch(error){
+    $('result').textContent=error.message;
+  }
 }
 
 async function refresh(){
-let d=await api('/api/dashboard');
+  const data=await api('/api/dashboard');
 
-if(d.history){
-$('historytitle').textContent='سجل التحليلات';
-$('history').innerHTML=d.history.map(x=>
-'<div class="notice">'+x.category+' · '+safe(x.excerpt)+' · '+
-new Date(x.created_at).toLocaleString('ar-SA')+'</div>'
-).join('')||'لا توجد تحليلات بعد.';
-}else{
-$('historytitle').textContent='تنبيهات ولي الأمر';
-$('history').innerHTML=d.notices.map(x=>
-'<div class="notice">'+safe(x.message)+' · '+
-new Date(x.created_at).toLocaleString('ar-SA')+'</div>'
-).join('')||'لا توجد تنبيهات بعد.';
-}
+  if(data.history){
+    $('historytitle').textContent='سجل التحليلات';
+    $('history').innerHTML=data.history.map(item=>
+      '<div class="notice">'+
+      safe(item.category)+' · '+safe(item.excerpt)+
+      ' · '+new Date(item.created_at).toLocaleString('ar-SA')+
+      '</div>'
+    ).join('')||'لا توجد تحليلات بعد.';
+  }else{
+    $('historytitle').textContent='تنبيهات ولي الأمر';
+    $('history').innerHTML=(data.notices||[]).map(item=>
+      '<div class="notice">'+safe(item.message)+
+      ' · '+new Date(item.created_at).toLocaleString('ar-SA')+
+      '</div>'
+    ).join('')||'لا توجد تنبيهات بعد.';
+  }
 }
 
-function safe(s){
-return String(s).replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
+function safe(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;',
+    '"':'&quot;',"'":'&#39;'
+  }[char]));
 }
 
 load();
 </script>
 </body>
 </html>
+
