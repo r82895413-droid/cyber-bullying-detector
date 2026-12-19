@@ -1,18 +1,8 @@
-مشروع Cyber Bullying Detector - Backend
-
-الملفات:
-app.py: خادم التطبيق.
-requirements.txt: المكتبات المطلوبة.
-Procfile: أمر التشغيل.
-templates/index.html: واجهة التطبيق.
-
-إعداد Render:
-Runtime: Python
-Build Command: pip install -r requirements.txt
-Start Command: gunicorn app:app
-
-متغيرات البيئة:
-DATABASE_URL
-SECRET_KEY
-
-ملاحظة: هذا إصدار أولي يحتاج اختبارات ومراجعة أمنية قبل الاستخدام الفعلي.
+تحديث ربط حساب الطالب بولي الأمر
+1) استبدلي app.py داخل cyber_bullying_detector_backend بهذا الملف.
+2) استبدلي templates/index.html بهذا الملف مع الحفاظ على اسم المجلد templates.
+3) ارفعي التغييرات إلى GitHub في فرع main.
+4) انتظري اكتمال النشر في Render.
+5) اختبري: سجلي دخول الطالب وخذي رمز الربط، ثم سجلي دخول ولي الأمر من جوال آخر وأدخلي الرمز.
+مهم: لا تشاركي كلمات المرور أو DATABASE_URL أو SECRET_KEY. غيّري أي سر سبق نشره.
+هذا تحديث أولي؛ تصنيف النصوص ما زال قائمًا على قواعد كلمات بسيطة، وليس ذكاءً اصطناعيًا.
